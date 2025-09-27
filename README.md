@@ -1,51 +1,92 @@
-# simple_auth
+# cookie_session_auth
 
-Đây là project thực hành về xác thực người dùng trong Node.js với hai kiểu: Basic Authentication và Cookie Authentication.
+Đây là project thực hành xác thực người dùng sử dụng session cookie với Node.js, Express và MongoDB.
 
 ---
 
 ## Hướng dẫn test với POSTMAN
 
-Sau khi đã cài đặt thư viện và chạy ứng dụng, bạn sử dụng POSTMAN để kiểm tra hai chức năng:
+Sau khi đã cài đặt thư viện (`npm install`) và chạy ứng dụng (`node app.js`), bạn thực hiện các thao tác kiểm tra như sau:
 
-1. **Kiểm tra Basic Authentication:**
-   - Trên POSTMAN, tạo một request mới với phương thức **GET**.
-   - Nhập địa chỉ:
-     ```
-     http://localhost:3000/
-     ```
-   - Vào tab **Authorization**, chọn **Type** là `Basic Auth`.
-     - Nhập **Username**: `admin`
-     - Nhập **Password**: `123456`
-   - Nhấn **Send** để gửi request.
-   - Nếu thông tin đúng, bạn sẽ nhận về kết quả thành công. Nếu sai sẽ báo lỗi.
-
-2. **Kiểm tra Cookie Authentication:**
+1. **Đăng ký tài khoản:**
    - Trên POSTMAN, tạo một request mới với phương thức **POST**.
    - Nhập địa chỉ:
      ```
-     http://localhost:3001/login
+     http://localhost:3000/auth/register
      ```
-   - Vào tab **Body**, chọn **raw** và định dạng là **JSON**.
+   - Chọn tab **Body**, chọn **raw** và định dạng là **JSON**.
      - Nhập vào:
        ```json
        {
-         "username": "ngoduythong",
+         "username": "testuser",
          "password": "12345"
        }
        ```
    - Nhấn **Send** để gửi request.
-   - Sau khi đăng nhập thành công, chuyển sang tab **Cookies** trong POSTMAN để kiểm tra cookie mà server trả về. Bạn có thể dùng cookie này để test tiếp các API khác (nếu có).
+
+2. **Đăng nhập:**
+   - Tạo một request mới với phương thức **POST**.
+   - Nhập địa chỉ:
+     ```
+     http://localhost:3000/auth/login
+     ```
+   - Tab **Body**, **raw**, định dạng **JSON**:
+       ```json
+       {
+         "username": "testuser",
+         "password": "12345"
+       }
+       ```
+   - Nhấn **Send**. Sau khi đăng nhập thành công, chuyển sang tab **Cookies** để kiểm tra cookie mà server trả về.
+
+3. **Truy cập profile:**
+   - Tạo một request mới với phương thức **GET**.
+   - Nhập địa chỉ:
+     ```
+     http://localhost:3000/auth/profile
+     ```
+   - Sử dụng cookie đã nhận từ bước đăng nhập (POSTMAN sẽ tự động sử dụng cookie nếu cùng workspace).
+   - Nhấn **Send** để kiểm tra kết quả trả về thông tin user.
+
+4. **Đăng xuất:**
+   - Tạo một request mới với phương thức **GET**.
+   - Nhập địa chỉ:
+     ```
+     http://localhost:3000/auth/logout
+     ```
+   - Sau khi đăng xuất, vào lại tab **Cookies** để kiểm tra cookie đã bị xóa hoặc thay đổi.
 
 ---
 
 ## Ảnh kết quả test
 
-### Kết quả test Basic Auth
-![basic_auth_login](public/results/basic_auth_login.png)
+### Kết quả đăng ký user
+![register](public/results/register.png)
 
-### Kết quả test Cookie Auth
-![cookie_auth_login](public/results/cookie_auth_login.png)
+### Kết quả đăng nhập
+![login](public/results/login.png)
 
-### Cookie sau khi đăng nhập
-![cookie_auth_cookie](public/results/cookie_auth_cookie.png)
+### Kết quả truy cập profile
+![profile](public/results/profile.png)
+
+### Kết quả đăng xuất
+![logout](public/results/logout.png)
+
+### Cookie sau khi đăng xuất
+![logout_cookie](public/results/logout_cookie.png)
+
+### Kiểm tra user trên MongoDB sau khi đăng ký
+![mongodb_register_user](public/results/mongodb_register_user.png)
+
+### Kiểm tra sessions trên MongoDB sau khi đăng ký
+![mongodb_register_session](public/results/mongodb_register_session.png)
+
+### Kiểm tra sessions trên MongoDB sau khi đăng nhập
+![mongodb_session_login](public/results/mongodb_session_login.png)
+
+### Kiểm tra sessions trên MongoDB sau khi đăng xuất
+![mongodb_session_logout](public/results/logout_cookie.png)
+
+---
+
+**Lưu ý:** Tất cả ảnh test đều lưu trong thư mục `public/results/`.

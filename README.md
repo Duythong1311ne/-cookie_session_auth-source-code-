@@ -73,7 +73,7 @@ Sau khi đã cài đặt thư viện (`npm install`) và chạy ứng dụng (`n
 ![logout](public/results/logout.png)
 
 ### Cookie sau khi đăng xuất
-![logout_cookie](public/results/logout_cookie.png)
+![logout_cookie](public/results/logout_cookies.png)
 
 ### Kiểm tra user trên MongoDB sau khi đăng ký
 ![mongodb_register_user](public/results/mongodb_register_user.png)
@@ -85,7 +85,7 @@ Sau khi đã cài đặt thư viện (`npm install`) và chạy ứng dụng (`n
 ![mongodb_session_login](public/results/mongodb_session_login.png)
 
 ### Kiểm tra sessions trên MongoDB sau khi đăng xuất
-![mongodb_session_logout](public/results/logout_cookie.png)
+![mongodb_session_logout](public/results/logout.png)
 
 ---
 
